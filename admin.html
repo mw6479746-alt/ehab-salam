@@ -131,7 +131,7 @@ import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const app=initializeApp({apiKey:"AIzaSyB_cRckilxRwkJ7mpNhNGpapsetuZAQ3WM",authDomain:"ehab-salama.firebaseapp.com",projectId:"ehab-salama",storageBucket:"ehab-salama.firebasestorage.app",messagingSenderId:"810801330638",appId:"1:810801330638:web:944676553ac5e531cf939f"});
 const db=getFirestore(app),auth=getAuth(app),ref=doc(db,"catalog","main");
-const CLOUD="g47oirio",PRESET="products";
+const CLOUD="g47oirlo",PRESET="products";
 const $=id=>document.getElementById(id);
 let data={products:[],categories:[],logo:"",reviews:[]},editId=null,newImg=null,flt="",q="";
 
@@ -176,7 +176,7 @@ async function resize(file,mx=1200){
 async function upload(file,mx){
   const fd=new FormData();fd.append("file",await resize(file,mx||1200));fd.append("upload_preset",PRESET);
   const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`,{method:"POST",body:fd});
-  const j=await r.json();if(!j.secure_url)throw new Error("upload");return j.secure_url;
+  const j=await r.json().catch(()=>({}));if(!j.secure_url)throw new Error("فشل رفع الصورة: "+((j.error&&j.error.message)||("رمز "+r.status)));return j.secure_url;
 }
 
 $("go").onclick=async()=>{
